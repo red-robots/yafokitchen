@@ -29,6 +29,9 @@
 </script> -->
 <?php wp_head(); ?>
 <?php if( $customScripts = get_field("header_custom_scripts","option") ) { echo $customScripts; } ?>
+	
+	<meta name="google-site-verification" content="NmyOJijzaHhH9voTpn-F_vAbyVPICMT4A_1FG14pDf4" />
+	
 </head>
 
 <body <?php body_class(); ?>>
