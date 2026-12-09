@@ -147,3 +147,44 @@
 		outline-offset: 1px;
 	}
 }
+
+/* ------------------------------------------------------------------
+ * Order & Delivery on phones, when pinned to the bottom of the screen
+ * The Customizer's "Additional CSS" (in the database, not this theme) makes
+ * .orderBtn position:fixed; bottom:16px below 768px. The options panel
+ * opened below the bar, i.e. off-screen. a11y.js adds .order-dropup when the
+ * bar is fixed in the lower half of the viewport; the panel then opens
+ * upward, flush with the top of the bar (mirror of the normal drop-down),
+ * and scrolls if the options don't fit.
+ * The panel stays in normal flow (it sets the bar's width, as before) and is
+ * only moved up: by its own height plus its offset inside the bar, which
+ * a11y.js measures into --order-dropup-shift (36px = 12px padding + 24px
+ * button line). Only .topmenu / .order-options are styled here, so nothing
+ * competes with the Customizer's .orderBtn rules.
+ * ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+	.orderBtn.order-dropup .topmenu {
+		-webkit-transform: translateY(-100%) translateY(calc(-1 * var(--order-dropup-shift, 36px)));
+		transform: translateY(-100%) translateY(calc(-1 * var(--order-dropup-shift, 36px)));
+	}
+	.orderBtn.order-dropup .order-options {
+		border-radius: 6px 6px 0 0;
+	}
+	.orderBtn.order-dropup .order-options.open {
+		/* viewport - bar (40px) - its 16px offset - 8px breathing room */
+		max-height: calc(100vh - 64px);
+		max-height: calc(100dvh - 64px);
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior: contain;
+		-webkit-box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
+		box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
+	}
+	/* Pointer notch: on the bottom edge, pointing at the bar. */
+	.orderBtn.order-dropup .order-options:before {
+		top: auto;
+		bottom: 0;
+		border-top: 0;
+		border-bottom: 8px solid #8cb83f;
+	}
+}

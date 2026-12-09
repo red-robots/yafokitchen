@@ -135,7 +135,26 @@
 
 		function isOpen() { return $btn.attr('aria-expanded') === 'true'; }
 
+		// The site's Customizer CSS can pin the bar to the bottom of the screen
+		// on phones; the panel then has to open upward (see a11y.css).
+		var $bar = $btn.closest('.orderBtn');
+		function placePanel() {
+			var bar = $bar[0];
+			if (!bar) { return; }
+			var pinnedLow = window.getComputedStyle(bar).position === 'fixed' &&
+				bar.getBoundingClientRect().top > window.innerHeight / 2;
+			$bar.toggleClass('order-dropup', pinnedLow);
+			var menu = $bar.children('.topmenu')[0];
+			if (pinnedLow && menu) {
+				// Distance from the top of the bar to where the panel starts.
+				bar.style.setProperty('--order-dropup-shift', menu.offsetTop + 'px');
+			}
+		}
+		$(window).on('resize orientationchange', placePanel);
+		placePanel();
+
 		function open() {
+			placePanel();
 			$btn.attr('aria-expanded', 'true');
 			$panel.addClass('open');
 		}
