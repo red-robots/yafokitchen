@@ -57,13 +57,5 @@ jQuery(document).ready(function ($) {
     $('body').toggleClass('menu-open');
   });
 
-  /* Order Online Dropdown */
-  $(document).on("click", ".orderBtn", function (e) {
-    // e.preventDefault();
-    $(".order-options").toggleClass('open');
-  });
-  $(document).on("click", "#close-order", function (e) {
-    e.preventDefault();
-    $(".order-options").removeClass('open');
-  });
+  /* Order Online Dropdown: handled by assets/js/a11y.js (real button, aria-expanded, Esc). */
 }); // END #####################################    END

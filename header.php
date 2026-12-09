@@ -46,12 +46,12 @@ $btnLink = get_field('button_link', 'option');
 if( $active[0] == 'turnon' && is_front_page() ) { ?>
 	<div style="display: none;">
 		<div class='ajax popup' >
-			<a href="<?php echo $btnLink; ?>" target="_blank">
-				<?php echo $offer; ?>
+			<a href="<?php echo $btnLink; ?>" target="_blank" rel="noopener">
+				<?php echo $offer; ?><span class="sr-only new-tab-note"> (opens in a new tab)</span>
 			</a>
 		<br>
 			<div class="view-btn">
-				<a href="<?php echo $btnLink; ?>" target="_blank"><?php echo $btnText; ?></a>
+				<a href="<?php echo $btnLink; ?>" target="_blank" rel="noopener"><?php echo $btnText; ?><span class="sr-only new-tab-note"> (opens in a new tab)</span></a>
 			</div>
 		</div>
 	</div>
@@ -63,40 +63,45 @@ if( $active[0] == 'turnon' && is_front_page() ) { ?>
 
 	<header id="masthead" class="site-header" role="banner">
 		<div class="orderBtn">
-			<?php if( $order_link = get_field('order_link','option') ) { ?>
-			<!-- <a href="<?php echo $order_link ?>"> -->
+			<?php
+			/*
+			 * Order & Delivery: a real <button> (keyboard + screen reader) that
+			 * shows/hides the options panel below it. See assets/js/a11y.js.
+			 * The panel is visibility:hidden while closed (style.css), so its
+			 * links are not read or focusable until it is opened.
+			 */
+			$order_options = get_field('order_options','option');
+			$order_link    = get_field('order_link','option');
+			?>
+			<?php if ( $order_link ) { ?>
+			<button type="button" class="orderBtn-toggle" id="order-toggle"<?php if ( $order_options ) { ?> aria-expanded="false" aria-controls="order-options"<?php } ?>>
 				<span class="txt">Order &amp; Delivery</span>
-				<i class="yafo-chickpea y1"></i>
-				<i class="yafo-chickpea y2"></i>
-				<i class="yafo-chickpea y3"></i>
-				<span class="arrow-right"><i class="fas fa-chevron-right"></i></span>
-			<!-- </a> -->
+				<i class="yafo-chickpea y1" aria-hidden="true"></i>
+				<i class="yafo-chickpea y2" aria-hidden="true"></i>
+				<i class="yafo-chickpea y3" aria-hidden="true"></i>
+				<span class="arrow-right" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+			</button>
 			<?php } ?>
-			<?php $order_options = get_field('order_options','option'); ?>
-			<?php if ($order_options) { 
-
-				
-				?>
+			<?php if ($order_options) { ?>
 			<div class="topmenu">
-			<div class="order-options">
-				<?php foreach ($order_options as $o) { 
+			<div class="order-options" id="order-options">
+				<?php foreach ($order_options as $o) {
 					$o_link = $o['link'];
-					$o_logo = $o['logo'];  
-					$o_text = $o['text']; ?>
-					<?php //if ($o_link && $o_logo) { ?>
+					$o_logo = $o['logo'];
+					$o_text = $o['text'];
+					if ( ! $o_link ) { continue; } ?>
 						<div class="orderlink">
-							<a href="<?php echo $o_link ?>" target="_blank">
+							<a href="<?php echo $o_link ?>" target="_blank" rel="noopener">
 								<?php if ($o_logo) { ?>
-									<img src="<?php echo $o_logo['url'] ?>" alt="$o_logo['title']">
+									<img src="<?php echo $o_logo['url'] ?>" alt="<?php echo $o_text ? '' : esc_attr( $o_logo['title'] ); ?>">
 								<?php } ?>
 								<?php if ($o_text) { ?>
-								<span class="text"><?php echo $o_text ?></span>	
+								<span class="text"><?php echo $o_text ?></span>
 								<?php } ?>
+								<span class="sr-only new-tab-note"> (opens in a new tab)</span>
 							</a>
 						</div>
-					<?php //} ?>	
 				<?php } ?>
-				<!-- <div class="closediv clear"><a href="#" id="close-order">Close</a></div> -->
 			</div>
 			</div>
 			<?php } ?>
@@ -116,7 +121,7 @@ if( $active[0] == 'turnon' && is_front_page() ) { ?>
 	            </div>
 	        <?php } ?>
 			<nav id="site-navigation" class="main-navigation" role="navigation">
-				<button id="toggleMenu" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><span class="sr-only"><?php esc_html_e( 'MENU', 'acstarter' ); ?></span><span class="bar"></span></button>
+				<button type="button" id="toggleMenu" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><span class="sr-only"><?php esc_html_e( 'MENU', 'acstarter' ); ?></span><span class="bar"></span></button>
 				<?php wp_nav_menu( array( 'theme_location' => 'primary', 'menu_id' => 'primary-menu', 'container_class'=>'nav-wrapper' ) ); ?>
 			</nav><!-- #site-navigation -->
 		</div><!-- wrapper -->

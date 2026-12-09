@@ -25,6 +25,19 @@ function acstarter_scripts() {
 			true 
 		);
 
+	// Accessibility fixes (Order & Delivery button, menus, new-tab notices).
+	wp_enqueue_style( 'acstarter-a11y',
+		get_template_directory_uri() . '/assets/css/a11y.css',
+		array( 'acstarter-style' ),
+		'1.0'
+	);
+	wp_enqueue_script(
+		'acstarter-a11y',
+		get_template_directory_uri() . '/assets/js/a11y.js',
+		array( 'jquery', 'acstarter-custom' ), '1.0',
+		true
+	);
+
 	wp_enqueue_script( 
 		'font-awesome', 
 		'https://use.fontawesome.com/8f931eabc1.js', 

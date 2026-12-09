@@ -329,3 +329,27 @@ class WP_Image_Size_Limit {
 }
 $WP_Image_Size_Limit = new WP_Image_Size_Limit;
 add_action('admin_head', array($WP_Image_Size_Limit, 'load_styles'));
+
+/*
+ * Accessibility: tell screen-reader users when a menu link opens a new tab.
+ * Applies to any menu item with "Open link in a new tab" checked.
+ */
+function acstarter_menu_new_tab_note( $title, $item ) {
+	if ( isset( $item->target ) && '_blank' === $item->target && false === strpos( $title, 'new-tab-note' ) ) {
+		$title .= '<span class="sr-only new-tab-note"> (opens in a new tab)</span>';
+	}
+	return $title;
+}
+add_filter( 'nav_menu_item_title', 'acstarter_menu_new_tab_note', 10, 2 );
+
+/* Add rel="noopener" to menu links that open in a new tab. */
+function acstarter_menu_new_tab_rel( $atts, $item ) {
+	if ( isset( $atts['target'] ) && '_blank' === $atts['target'] ) {
+		$rel = isset( $atts['rel'] ) ? $atts['rel'] : '';
+		if ( false === strpos( $rel, 'noopener' ) ) {
+			$atts['rel'] = trim( $rel . ' noopener' );
+		}
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'acstarter_menu_new_tab_rel', 10, 2 );

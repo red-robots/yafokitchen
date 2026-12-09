@@ -1,16 +1,16 @@
 	</div><!-- #content -->
 
 <?php
-$social[] = array('facebook','fab fa-facebook-square');
-$social[] = array('instagram','fab fa-instagram');
-$social[] = array('twitter','fab fa-twitter-square');
+$social[] = array('facebook','fab fa-facebook-square','Facebook');
+$social[] = array('instagram','fab fa-instagram','Instagram');
+$social[] = array('twitter','fab fa-twitter-square','X (Twitter)');
 $social_links = array();
 foreach($social as $s) {
 	$field = $s[0];
 	$val = get_field($field,'option');
 	$icon = $s[1];
 	if($val) {
-		$social_links[$field] = array($val,$icon);
+		$social_links[$field] = array($val,$icon,$s[2]);
 	}
 }
 
@@ -31,7 +31,7 @@ $rewards_btn2_link = get_field('button_2_link','option');
 					<span class="sp span1">FOLLOW US</span>
 					<span class="sp span2">
 						<?php foreach ($social_links as $k=>$e) { ?>
-							<a class="<?php echo $k ?>" href="<?php echo $e[0] ?>" target="_blank"><i class="<?php echo $e[1] ?>"></i><span class="sr-only"><?php echo $k ?></span></a>
+							<a class="<?php echo $k ?>" href="<?php echo $e[0] ?>" target="_blank" rel="noopener" aria-label="Yafo Kitchen on <?php echo $e[2] ?> (opens in a new tab)"><i class="<?php echo $e[1] ?>" aria-hidden="true"></i></a>
 						<?php } ?>
 					</span>
 				</div>
@@ -42,10 +42,10 @@ $rewards_btn2_link = get_field('button_2_link','option');
 			<div class="rewards-buttons clear text-center">
 				<span class="rwbuttons">
 					<?php if ($rewards_btn1_name && $rewards_btn1_link) { ?>
-					<a href="<?php echo $rewards_btn1_link ?>" target="_blank" class="btn1"><?php echo $rewards_btn1_name ?></a>	
+					<a href="<?php echo $rewards_btn1_link ?>" target="_blank" rel="noopener" class="btn1"><?php echo $rewards_btn1_name ?><span class="sr-only new-tab-note"> (opens in a new tab)</span></a>	
 					<?php } ?>
 					<?php if ($rewards_btn2_name && $rewards_btn2_link) { ?>
-					<a href="<?php echo $rewards_btn2_link ?>" target="_blank" class="btn2"><?php echo $rewards_btn2_name ?></a>	
+					<a href="<?php echo $rewards_btn2_link ?>" target="_blank" rel="noopener" class="btn2"><?php echo $rewards_btn2_name ?><span class="sr-only new-tab-note"> (opens in a new tab)</span></a>	
 					<?php } ?>
 				</span>
 			</div>
@@ -64,7 +64,7 @@ $rewards_btn2_link = get_field('button_2_link','option');
 					?>
 					<div class="info">
 						<?php if ($attachment_link) { ?>
-							<a href="<?php echo $attachment_link ?>" target="_blank"><img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" /></a>
+							<a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="sr-only new-tab-note"> (opens in a new tab)</span></a>
 						<?php } else { ?>
 							<img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
 						<?php } ?>
@@ -74,7 +74,7 @@ $rewards_btn2_link = get_field('button_2_link','option');
 			</div>
 			<?php } ?>
 
-			<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank">BW</a></div>
+			<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank" rel="noopener">BW<span class="sr-only new-tab-note"> (opens in a new tab)</span></a></div>
 
 		</div><!-- wrapper -->
 	</footer><!-- #colophon -->
