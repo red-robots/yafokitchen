@@ -78,6 +78,17 @@
 				$btn.attr('aria-expanded', open ? 'true' : 'false');
 			});
 
+			// Mouse hover also shows the sub-menu (CSS :hover), so the toggle has
+			// to say it is expanded whenever the sub-menu is actually showing.
+			var syncHover = function () {
+				var sub = $li.children('ul')[0];
+				var cs = sub && window.getComputedStyle(sub);
+				var shown = !!cs && $li.is(':hover') && cs.display !== 'none' && cs.visibility !== 'hidden';
+				$btn.attr('aria-expanded', (shown || $li.hasClass('submenu-open')) ? 'true' : 'false');
+			};
+			$li.on('mouseenter', function () { setTimeout(syncHover, 50); setTimeout(syncHover, 400); });
+			$li.on('mouseleave', function () { setTimeout(syncHover, 0); });
+
 			$li.on('keydown', function (e) {
 				if (isEsc(e) && $li.hasClass('submenu-open')) {
 					e.preventDefault();
