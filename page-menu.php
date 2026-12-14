@@ -9,6 +9,8 @@ get_header(); ?>
 	<div id="primary" class="full-content-area clear <?php echo ($banner) ? 'has-banner':'no-banner default';?>">
 		<main id="main" class="site-main clear font2" role="main">
 			<?php while ( have_posts() ) : the_post(); ?>
+				<?php // Accessibility: no visible page title here; give screen readers one. ?>
+				<h1 class="sr-only"><?php the_title(); ?></h1>
 				
 				<?php if( $menus = get_field("menu_type") ) { ?>
 				<section class="menu-type-section">

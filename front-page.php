@@ -3,6 +3,8 @@ get_header(); ?>
 
 <div id="primary" class="home-content-area clear">
 	<main id="main" class="site-main clear" role="main">
+		<?php // Accessibility: the homepage has no visible page title; give screen readers one. ?>
+		<h1 class="sr-only"><?php bloginfo( 'name' ); ?></h1>
 		<?php while ( have_posts() ) : the_post(); ?>
 			<?php  if( $middle_section = get_field('middle_section') ) { ?>
 			<div class="mid-info-section clear">

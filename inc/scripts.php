@@ -29,12 +29,12 @@ function acstarter_scripts() {
 	wp_enqueue_style( 'acstarter-a11y',
 		get_template_directory_uri() . '/assets/css/a11y.css',
 		array( 'acstarter-style' ),
-		'1.0'
+		'1.1'
 	);
 	wp_enqueue_script(
 		'acstarter-a11y',
 		get_template_directory_uri() . '/assets/js/a11y.js',
-		array( 'jquery', 'acstarter-custom' ), '1.0',
+		array( 'jquery', 'acstarter-custom' ), '1.1',
 		true
 	);
 

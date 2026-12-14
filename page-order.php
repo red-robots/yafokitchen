@@ -11,7 +11,8 @@ get_header(); ?>
 			$doorDash = get_field('door_dash');
 		?>
 			<div class="wrapper clear content-center text-center">
-				<header class="entry-header" style="display:none;">
+				<?php // Visually hidden (was display:none), so screen readers get the page's <h1>. ?>
+				<header class="entry-header sr-only">
 					<h1 class="entry-title"><?php the_title(); ?></h1>
 				</header>
 				<div class="entry-content">
